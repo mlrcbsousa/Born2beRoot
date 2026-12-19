@@ -27,9 +27,9 @@ tcp_connections=$(cat /proc/net/sockstat{,6} | awk '$1 == "TCP:" {print $3}')
 
 users_logged_in=$(w -h | wc -l)
 
-ipv4_address=$(hostname -I)
+ipv4_address=$(hostname -I | awk '{print $1}')
 
-mac_address=$(ip link show | awk '$1 == "link/ether" {print $2}')
+mac_address=$(ip link show | awk '$1 == "link/ether" {print $2; exit}')
 
 # sudo
 sudo_commands_count=$(journalctl _COMM=sudo | grep -c COMMAND) 
