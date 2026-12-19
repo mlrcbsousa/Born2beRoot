@@ -1,4 +1,7 @@
-# Install
+---
+title: Install
+description: "Create the VirtualBox machine and install Debian with an encrypted LVM layout: root, swap, home, var, srv, tmp and var/log."
+---
 
 Guide to install the **Debian** version of the project.
 
@@ -11,7 +14,7 @@ Download the [**Debian**](https://www.debian.org/download) image.
 Launch **VirtualBox** and follow the create wizard:
 
 1.  Create a new Virtual Machine
-2.  Name: **Born2beRoot** \
+2.  Name: **debian-vm** \
     Type: **Linux** \
     Version: **Debian (64-bit)**
 3.  1GB RAM (or more)
@@ -32,7 +35,7 @@ Run the virtual machine and follow the OS install wizard.
 
 1.  `Install` (Not `Graphical install`)
 2.  Select Language and Locations and keyboard layout
-3.  Hostname: **msousa42** \
+3.  Hostname: **debian-vm** \
     Domain name: **N/A** \
     Root password: ... \
     Re-enter: ... \
@@ -43,7 +46,7 @@ Run the virtual machine and follow the OS install wizard.
 
 ### Partition setup
 
-For bonus part:
+With the full LVM layout:
 
 1.  Partition method: **Manual**
 2.  `SCSIX (0,0,0) (sda) -> 8.6 GB ATA VBOX HARDDISK`

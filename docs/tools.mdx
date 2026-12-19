@@ -1,0 +1,38 @@
+---
+title: Tools
+description: "A password checker for the configured pwquality policy and a preview of the monitoring broadcast, both in the browser, nothing sent anywhere."
+---
+
+[Open the tools](/demo/). Two parts of the server you can try without a virtual machine.
+
+<ButtonLink href="demo/">Open the tools</ButtonLink>
+
+## Would passwd accept it?
+
+Type a user name and a new password, and optionally the old one. Each rule from the
+[policy](/configure/) is checked the way `pam_pwquality` reads it:
+
+| Option | Rule |
+|--------|------|
+| `minlen=10` | at least 10 characters |
+| `ucredit=-1` | at least one uppercase letter |
+| `dcredit=-1` | at least one digit |
+| `maxrepeat=3` | no character more than 3 times in a row |
+| `reject_username` | does not contain the user name, forwards or backwards |
+| `difok=7` | at least 7 characters that were not in the old password |
+| `enforce_for_root` | root gets the same rules, except `difok`, since root is never asked for the old password |
+
+It also shows the dates from `/etc/login.defs`: a password can be changed again after 2
+days, the user is warned 7 days before it expires, and it expires after 30. The real module
+also checks a dictionary (cracklib), which the page does not.
+
+Like a bouncer with a checklist: each rule is one line on the list, and you can see exactly
+which one stopped you.
+
+## What monitoring.sh broadcasts
+
+Move the sliders (memory, disk, load, users, connections, sudo commands) and see the message
+[monitoring.sh](/monitoring/) sends to every terminal, formatted the same way as the script's
+`awk` and `printf` calls. **Run cron** moves the clock forward 10 minutes, like the
+`*/10 * * * *` schedule. Open "The command behind each line" to see where each number comes
+from.

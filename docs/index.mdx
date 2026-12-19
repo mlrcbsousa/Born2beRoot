@@ -1,0 +1,41 @@
+---
+title: A hardened Debian server
+description: "Step-by-step notes for a Debian server in a virtual machine, with encrypted LVM, sudo logging, SSH, UFW, a password policy, monitoring on cron and a WordPress stack."
+---
+
+<Hero
+  label="debian server"
+  title={<>A hardened<br />Debian server.</>}
+  lead="Notes for building a small Debian server in VirtualBox, from an encrypted LVM disk layout to a strict sudo policy, SSH on a custom port behind UFW, a password policy, and a script that reports the machine's state to every terminal every 10 minutes. Then a WordPress site on lighttpd, MariaDB and PHP."
+  image="assets/tools.png"
+  imageAlt="The browser tools: a password checked against the policy, and the monitoring broadcast"
+  demo="demo/"
+  github="https://github.com/mlrcbsousa/born2beroot"
+/>
+
+<Spec items={[["system", "Debian, no graphical interface"], ["disk", "encrypted LVM: root, swap, home, var, srv, tmp, var/log"], ["access", "sudo with logs, SSH on 2222, UFW"], ["extras", "monitoring on cron, WordPress on lighttpd"]]} />
+
+## Follow the notes
+
+<Cards>
+  <Card title="Install" href="./install">
+    The VirtualBox machine and the Debian installer, with the encrypted LVM partitions.
+  </Card>
+  <Card title="Configure" href="./configure">
+    sudo, SSH, UFW, the password policy and the cron job.
+  </Card>
+  <Card title="Monitoring" href="./monitoring">
+    The script that reports CPU, memory, disk and more, explained line by line.
+  </Card>
+  <Card title="Checks" href="./checks">
+    Commands that prove each part works, and short answers on the concepts behind it.
+  </Card>
+  <Card title="Web stack" href="./web-stack">
+    WordPress on lighttpd, MariaDB and PHP.
+  </Card>
+  <Card title="Tools" href="./tools">
+    Try the password policy and the monitoring report in the browser.
+  </Card>
+</Cards>
+
+Personal learning project.

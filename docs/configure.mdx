@@ -1,4 +1,7 @@
-# Debian
+---
+title: Configure
+description: "sudo, SSH on a custom port, UFW, a strict sudo policy with logs, a password policy with pwquality and login.defs, and the monitoring cron job."
+---
 
 Guide for the **Debian** version of the project.
 
@@ -28,8 +31,8 @@ apt-get install sudo
 sudo adduser msousa sudo
 sudo reboot
 sudo -v # validate: update user's timestamp without running a command
-sudo addgroup user42
-sudo adduser msousa user42
+sudo addgroup team
+sudo adduser msousa team
 sudo apt-get update
 ```
 
@@ -46,7 +49,7 @@ sudo apt-get install openssh-server
 sudo vi /etc/ssh/sshd_config
 ```
 
-`#Port 22` to `Port 4242` and
+`#Port 22` to `Port 2222` and
 `#PermitRootLogin prohibit-password` to `PermitRootLogin no`
 
 Diference between `sshd_config` and `ssh_config`?
@@ -55,21 +58,21 @@ Diference between `sshd_config` and `ssh_config`?
 sudo vi /etc/ssh/ssh_config
 ```
 
-`#Port 22` to `Port 4242`
+`#Port 22` to `Port 2222`
 
 ```bash
 sudo reboot # for changes to take effect
 sudo service ssh status
 ```
 
-Apply port forwarding rule on VirtualBox can be `4242:4242`.
+Apply port forwarding rule on VirtualBox can be `2222:2222`.
 
 `ssh` into VM
 
 ```bash
-ssh msousa@127.0.0.1 -p 4242 # or
-ssh msousa@0.0.0.0 -p 4242 # or
-ssh msousa@localhost -p 4242
+ssh msousa@127.0.0.1 -p 2222 # or
+ssh msousa@0.0.0.0 -p 2222 # or
+ssh msousa@localhost -p 2222
 ```
 
 ## 3 - Installing UFW
@@ -77,7 +80,7 @@ ssh msousa@localhost -p 4242
 ```bash
 sudo apt-get install ufw
 sudo ufw enable
-sudo ufw allow 4242
+sudo ufw allow 2222
 sudo ufw status
 ```
 
@@ -130,7 +133,7 @@ sudo apt-get install libpam-pwquality
 sudo vi /etc/pam.d/common-password
 ```
 
-Add to the end of the `password requisite pam_pwqiality.so retry=3` line:
+Add to the end of the `password requisite pam_pwquality.so retry=3` line:
 
 ```
 minlen=10 ucredit=-1 dcredit=-1 maxrepeat=3 reject_username difok=7 enforce_for_root
