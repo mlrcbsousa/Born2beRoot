@@ -13,6 +13,20 @@ test.describe("docs site", () => {
       expect(broken).toEqual([]);
     });
 
+  test("internal links in every page resolve", async ({ page, request }) => {
+    const bad: string[] = [];
+    for (const path of pages) {
+      await page.goto(path);
+      const links = await page.locator("article a[href]").evaluateAll((as) =>
+        (as as HTMLAnchorElement[]).map((a) => a.href).filter((h) => h.startsWith(location.origin)));
+      for (const link of new Set(links.map((l) => l.split("#")[0]))) {
+        const status = (await request.get(link)).status();
+        if (status !== 200) bad.push(`${path} -> ${link} (${status})`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   test("home links to the demo and it resolves", async ({ page, request }) => {
     await page.goto("");
     const href = await page.locator('a[href*="demo/"]').first().getAttribute("href");
