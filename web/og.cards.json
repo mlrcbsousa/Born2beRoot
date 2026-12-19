@@ -1,0 +1,18 @@
+[
+  {
+    "out": "../docs/assets/og.jpg",
+    "path": "debian-server",
+    "title": ["A hardened", "Debian server."],
+    "meta": "LVM · sudo · SSH · UFW · password policy · cron",
+    "image": "../docs/assets/tools.png",
+    "position": "5% 30%"
+  },
+  {
+    "out": "../docs/assets/og-demo.jpg",
+    "path": "debian-server/demo",
+    "title": ["Would passwd", "accept it?"],
+    "meta": "password policy checker · monitoring preview",
+    "image": "../docs/assets/tools.png",
+    "position": "5% 30%"
+  }
+]

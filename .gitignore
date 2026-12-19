@@ -1,2 +1,5 @@
 .vscode
 *.pdf
+site/
+.serve/
+node_modules/

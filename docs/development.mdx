@@ -1,0 +1,37 @@
+---
+title: Development
+description: "Make targets, layout, the monitoring script test, CI, and how the docs site and the browser tools are built and tested."
+---
+
+| Target | What it does |
+|--------|--------------|
+| `make test` | runs `monitoring.sh` with a stub `wall`, checks every report line, and runs shellcheck |
+| `make web` | the browser tools in `web/dist/` |
+| `make docs` | the docs site in `site/`, with the tools at `/demo/` |
+| `make docs-serve` | docs with live reload on http://localhost:3000 |
+| `make e2e` | Playwright tests against the built site |
+| `make help` | list the targets |
+
+## Layout
+
+```text
+monitoring.sh       the status report, run by cron on the server
+sample.sudoers      the sudoers example file that ships with sudo, for reference
+tests/              monitoring.sh test
+web/                the tools: password policy and monitoring models (TypeScript), Playwright tests
+docs/, website/     this site (Fumadocs)
+```
+
+## Testing the monitoring script
+
+`tests/monitoring.sh` puts a stub `wall` first on the `PATH` that saves the message instead of
+broadcasting it, runs `monitoring.sh`, and checks each `#Field: value` line has the expected
+shape (numbers, percentages with two decimals, `yes` or `no` for LVM). Outside the virtual
+machine some tools can be missing (no journal, no `ip`); the test prints what they wrote to
+stderr as a note.
+
+## CI
+
+- `.github/workflows/test.yml`: `make test` on an Ubuntu runner.
+- `.github/workflows/pages.yml`: build the docs and the tools, run Playwright, deploy to GitHub
+  Pages, then run Playwright against the live site.

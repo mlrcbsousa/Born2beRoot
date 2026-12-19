@@ -1,0 +1,4 @@
+{
+  "title": "debian server",
+  "pages": ["index", "install", "configure", "monitoring", "checks", "web-stack", "tools", "development"]
+}
