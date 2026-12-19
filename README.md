@@ -2,8 +2,8 @@
 
 Personal learning project: a hardened Debian virtual machine with strict sudo and password policy, UFW, SSH on a custom port, a monitoring broadcast script and a small web stack.
 
-- Docs: https://mlrcbsousa.github.io/born2beroot/
-- Demo (password policy checker and monitoring preview): https://mlrcbsousa.github.io/born2beroot/demo/
+- Docs: https://mlrcbsousa.github.io/Born2beRoot/
+- Demo (password policy checker and monitoring preview): https://mlrcbsousa.github.io/Born2beRoot/demo/
 
 ## Quick start
 

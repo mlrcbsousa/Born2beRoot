@@ -13,6 +13,12 @@ on:
 permissions:
   contents: read
 
+# GitHub Pages paths are case-sensitive and follow the repo name, so the base
+# path and canonical URL come from it (a rename then needs no code change).
+env:
+  DOCS_BASE_PATH: /${{ github.event.repository.name }}
+  SITE_URL_CANONICAL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -33,6 +39,8 @@ jobs:
             web/package-lock.json
             website/package-lock.json
       - name: Build docs + demo into site/
+        env:
+          SITE_URL: ${{ env.SITE_URL_CANONICAL }}
         run: make docs
       - uses: actions/upload-artifact@v4
         with:
